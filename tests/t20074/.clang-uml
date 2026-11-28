@@ -1,0 +1,8 @@
+diagrams:
+  t20074_sequence:
+    type: sequence
+    glob:
+      - t20074.cc
+    from:
+      - function: "clanguml::t20074::Sequence::processAll()"
+    using_namespace: clanguml::t20074
