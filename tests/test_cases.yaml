@@ -523,6 +523,9 @@ test_cases:
     - name: t20073
       title: Test case for sequence diagram with argument names in message signatures
       description:
+    - name: t20074
+      title: Test case for out-of-line methods alongside an unrelated class template
+      description:
   Package diagrams:
     - name: t30001
       title: Basic package diagram test case
