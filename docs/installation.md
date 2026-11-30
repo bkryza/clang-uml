@@ -43,20 +43,20 @@ sudo apt install clang-uml
 
 ```bash
 # Bookworm
-wget https://github.com/bkryza/clang-uml/releases/download/0.6.2/clang-uml_0.6.2-1_amd64.deb
-sudo apt install ./clang-uml_0.6.2-1_amd64.deb
+wget https://github.com/bkryza/clang-uml/releases/download/0.7.0/clang-uml_0.7.0-1_amd64.deb
+sudo apt install ./clang-uml_0.7.0-1_amd64.deb
 ```
 
 #### Fedora
 
 ```bash
 # Fedora 41
-wget https://github.com/bkryza/clang-uml/releases/download/0.6.2/clang-uml-0.6.2-1.fc41.x86_64.rpm
-sudo dnf install ./clang-uml-0.6.2-1.fc41.x86_64.rpm
+wget https://github.com/bkryza/clang-uml/releases/download/0.7.0/clang-uml-0.7.0-1.fc41.x86_64.rpm
+sudo dnf install ./clang-uml-0.7.0-1.fc41.x86_64.rpm
 
 # Fedora 42
-wget https://github.com/bkryza/clang-uml/releases/download/0.6.2/clang-uml-0.6.2-1.fc42.x86_64.rpm
-sudo dnf install ./clang-uml-0.6.2-1.fc42.x86_64.rpm
+wget https://github.com/bkryza/clang-uml/releases/download/0.7.0/clang-uml-0.7.0-1.fc42.x86_64.rpm
+sudo dnf install ./clang-uml-0.7.0-1.fc42.x86_64.rpm
 ```
 
 #### Arch Linux
@@ -236,7 +236,7 @@ Build and install `LLVM`:
 ```bash
 pip install psutil
 # Update the LLVM branch if necessary
-git clone --branch llvmorg-20.1.7 --depth 1 https://github.com/llvm/llvm-project.git llvm
+git clone --branch llvmorg-23.1.6 --depth 1 https://github.com/llvm/llvm-project.git llvm
 cmake -S .\llvm\llvm -B llvm-build -DLLVM_ENABLE_PROJECTS=clang -DCMAKE_INSTALL_PREFIX="C:\clang-uml" -DCMAKE_BUILD_TYPE=Release -DLLVM_TARGETS_TO_BUILD=X86 -Thost=x64
 cd llvm-build
 msbuild .\INSTALL.vcxproj -maxcpucount /p:Configuration=Release
@@ -259,11 +259,11 @@ bin\clang-uml.exe --version
 ```
 It should produce something like:
 ```bash
-clang-uml 0.6.2
+clang-uml 0.7.0
 Copyright (C) 2021-2026 Bartek Kryza <bkryza@gmail.com>
-Linux x86_64 6.5.0-21-generic
-Built against LLVM/Clang libraries version: 18.1.8
-Using LLVM/Clang libraries version: Ubuntu clang version 18.1.8
+Linux x86_64 6.8.0-45-generic
+Built against LLVM/Clang libraries version: 23.1.2
+Using LLVM/Clang libraries version: Ubuntu clang version 23.1.2
 ```
 
 Finally, remove the temporary build directory:
