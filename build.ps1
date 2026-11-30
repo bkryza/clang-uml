@@ -1,5 +1,5 @@
 param (
-  $Prefix="C:\clang-uml-llvm22",
+  $Prefix="C:\clang-uml-llvm23",
   $BuildType="Release"
 )
 
