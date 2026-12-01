@@ -632,6 +632,8 @@ void CHECK_INCLUDE_DIAGRAM(const clanguml::config::config &config,
 #include "t00101/test_case.h"
 #endif
 
+#include "t00102/test_case.h"
+
 ///
 /// Sequence diagram tests
 ///

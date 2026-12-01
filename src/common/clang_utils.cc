@@ -245,7 +245,13 @@ std::string to_string(const clang::QualType &type, const clang::ASTContext &ctx,
 
         // Choose the longer name (why do I have to do this?)
         if (result_qualified_template_name.size() <
-            canonical_qualified_template_name.size()) {
+                canonical_qualified_template_name.size() &&
+            !util::contains(
+                canonical_qualified_template_name, "template-parameter-") &&
+            !util::contains(
+                canonical_qualified_template_name, "template-template-") &&
+            !util::contains(
+                canonical_qualified_template_name, "type-parameter-")) {
 
             result =
                 canonical_qualified_template_name + result_template_arguments;
