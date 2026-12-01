@@ -18,13 +18,14 @@
 ## limitations under the License.
 ##
 import sys
+from pathlib import Path
+
 import xmlschema
 
 
 def validate_xml(xml_path, schema):
     if not schema.is_valid(xml_path):
-        errors = schema.validate(xml_path, lazy=True)
-        for error in errors:
+        for error in schema.iter_errors(xml_path):
             print(f"GraphML schema error: {error}")
 
         raise Exception("Invalid schema")
@@ -35,9 +36,15 @@ if __name__ == "__main__":
         print(f"Usage: {sys.argv[0]} <path_to_xml_file>")
         sys.exit(1)
 
-    xml_file_path = sys.argv[1]
+    schema_dir = Path(__file__).resolve().parents[1] / "thirdparty" / "graphml"
+    schema_url = "http://graphml.graphdrawing.org/xmlns/1.0/"
+    schema_dependencies = {
+        schema_url + name: (schema_dir / name).as_uri()
+        for name in ("graphml-structure.xsd", "xlink.xsd")
+    }
     schema = xmlschema.XMLSchema(
-        "http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd")
+        schema_dir / "graphml.xsd", uri_mapper=schema_dependencies
+    )
 
     files = sys.argv[1:]
 
