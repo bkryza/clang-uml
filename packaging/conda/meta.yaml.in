@@ -1,6 +1,6 @@
 {% set name = "clang-uml" %}
 {% set version = "{{PKG_VERSION}}" %}
-{% set llvm_version = "22.1.8" %}
+{% set llvm_version = "23.1.6" %}
 {% set yamlcpp_version = "0.8.0" %}
 
 package:

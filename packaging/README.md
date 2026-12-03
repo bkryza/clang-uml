@@ -10,9 +10,8 @@ cd packaging
 make DIST=focal deb
 make DIST=jammy deb
 make DIST=noble deb
-make DIST=oracular deb
-make DIST=questing deb
 make DIST=resolute deb
+make DIST=stonking deb
 
 cd _BUILD/ubuntu/focal
 dput ppa:bkryza/clang-uml *.changes
@@ -23,13 +22,10 @@ dput ppa:bkryza/clang-uml *.changes
 cd _BUILD/ubuntu/noble
 dput ppa:bkryza/clang-uml *.changes
 
-cd _BUILD/ubuntu/oracular
-dput ppa:bkryza/clang-uml *.changes
-
-cd _BUILD/ubuntu/questing
-dput ppa:bkryza/clang-uml *.changes
-
 cd _BUILD/ubuntu/resolute
+dput ppa:bkryza/clang-uml *.changes
+
+cd _BUILD/ubuntu/stonking
 dput ppa:bkryza/clang-uml *.changes
 ```
 
@@ -61,8 +57,6 @@ make OS=debian DIST=trixie debian
 
 ```bash
 cd clang-uml
-make fedora/41
-make fedora/42
 make fedora/43
 make fedora/44
 make fedora/45
@@ -87,5 +81,5 @@ to the [documentation](../docs/installation.md#visual-studio-native-build).
 ```bash
 cd packaging
 .\make_installer.ps1
-ls .\_BUILD\windows\clang-uml-0.6.3-win64.exe
+ls .\_BUILD\windows\clang-uml-0.7.0-win64.exe
 ```

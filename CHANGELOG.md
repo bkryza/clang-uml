@@ -1,7 +1,12 @@
 # CHANGELOG
 
+### 0.7.0
+  * Added LLVM 23 support (#458)
+  * Added path prefix remapping in package diagrams (#455)
+  * Enabled parallel processing of multiple TUs for single diagram (#415)
+
 ### 0.6.3
-  * Added support for LLVm 22 (#450)
+  * Added support for LLVM 22 (#450)
   * Fixed tests building with LLVM 21 (#447, Thanks @krzysiek358)
 
 ### 0.6.2

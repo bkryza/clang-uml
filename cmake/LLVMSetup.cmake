@@ -50,13 +50,19 @@ if(NOT LLVM IN_LIST LLVM_AVAILABLE_LIBS)
 endif()
 
 if(MSVC)
-    # LLVM_BUILD_LLVM_DYLIB is not available on Windows
+    # Match the static LLVM and Clang component libraries used by this build.
     set(LINK_LLVM_SHARED NO)
+    add_compile_definitions(CLANG_BUILD_STATIC LLVM_BUILD_STATIC)
 endif(MSVC)
 
-if(LINK_LLVM_SHARED)
+if(MSVC AND LLVM_VERSION_MAJOR GREATER_EQUAL 23)
+    # Use Clang's exported dependency graph for the static LibTooling link.
+    find_package(Clang ${LLVM_VERSION_MAJOR}.${LLVM_VERSION_MINOR}.${LLVM_VERSION_PATCH}
+                 EXACT REQUIRED CONFIG HINTS "${LLVM_CMAKE_DIR}/../clang")
+    set(LIBTOOLING_LIBS clangTooling)
+elseif(LINK_LLVM_SHARED)
     set(LIBTOOLING_LIBS clang-cpp LLVM)
-else(LINK_LLVM_SHARED)
+else()
     set(LIBTOOLING_LIBS
             clangLex
             clangFrontend
@@ -104,7 +110,7 @@ else(LINK_LLVM_SHARED)
                                         LLVMPlugins)
         endif()        
     endif(MSVC)
-endif(LINK_LLVM_SHARED)
+endif()
 
 if("${LIBTOOLING_LIBS}" STREQUAL "")
     message(FATAL_ERROR "Failed to find LibTooling libraries!")

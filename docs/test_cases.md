@@ -106,6 +106,7 @@
  * [t00099](./test_cases/t00099.md) - Test case for bridge design pattern using static polymorphism
  * [t00100](./test_cases/t00100.md) - Test case for builder design pattern using static polymorphism
  * [t00101](./test_cases/t00101.md) - Test case for strategy design pattern using static polymorphism
+ * [t00102](./test_cases/t00102.md) - Test case for unresolved template declarations
 ## Sequence diagrams
  * [t20001](./test_cases/t20001.md) - Basic sequence diagram test case
  * [t20002](./test_cases/t20002.md) - Free function sequence diagram test case
@@ -180,6 +181,7 @@
  * [t20071](./test_cases/t20071.md) - Test case for sequence diagram with coroutines and combined participants
  * [t20072](./test_cases/t20072.md) - Test case for sequence diagram with local classes defined in function bodies
  * [t20073](./test_cases/t20073.md) - Test case for sequence diagram with argument names in message signatures
+ * [t20074](./test_cases/t20074.md) - Test case for out-of-line methods alongside an unrelated class template
 ## Package diagrams
  * [t30001](./test_cases/t30001.md) - Basic package diagram test case
  * [t30002](./test_cases/t30002.md) - Package dependency test case
